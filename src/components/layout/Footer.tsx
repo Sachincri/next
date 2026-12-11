@@ -54,7 +54,10 @@ export function Footer() {
     );
   }
 
-  const footerSections = [
+  const footerSections: Array<{
+    title: string;
+    links: Array<{ name: string; href: string; prefetch?: boolean }>;
+  }> = [
     {
       title: 'Shop',
       links: [
@@ -67,29 +70,29 @@ export function Footer() {
     {
       title: 'Company',
       links: [
-        { name: 'About Us', href: '/about' },
+        { name: 'About Us', href: '/about', prefetch: false },
         { name: 'Leaderboard', href: '/leaderboard' },
         { name: 'Share & Earn', href: '/earn' },
-        { name: 'Careers', href: '/careers' },
-        { name: 'Press', href: '/press' },
+        { name: 'Careers', href: '/careers', prefetch: false },
+        { name: 'Press', href: '/press', prefetch: false },
       ],
     },
     {
       title: 'Support',
       links: [
         { name: 'Help Center', href: '/help' },
-        { name: 'Shipping & Returns', href: '/help/shipping' },
-        { name: 'Order Status', href: '/orders' },
-        { name: 'Contact Us', href: '/contact' },
+        { name: 'Shipping & Returns', href: '/help/shipping', prefetch: false },
+        { name: 'Order Status', href: '/orders', prefetch: false },
+        { name: 'Contact Us', href: '/contact', prefetch: false },
       ],
     },
     {
       title: 'Legal',
       links: [
         { name: 'Privacy Policy', href: '/privacy-policy' },
-        { name: 'Terms of Service', href: '/terms' },
+        { name: 'Terms of Service', href: '/terms', prefetch: false },
         { name: 'Cookie Policy', href: '/privacy-policy#cookies' },
-        { name: 'Accessibility', href: '/accessibility' },
+        { name: 'Accessibility', href: '/accessibility', prefetch: false },
       ],
     },
   ];
@@ -179,6 +182,7 @@ export function Footer() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
+                      prefetch={link.prefetch}
                       className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                     >
                       {link.name}

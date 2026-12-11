@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
 
   images: {
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     // Only allow known, trusted image CDN hostnames — never use wildcard "**"
     remotePatterns: [
